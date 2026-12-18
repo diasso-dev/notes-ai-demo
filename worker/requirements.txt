@@ -1,0 +1,5 @@
+anthropic>=0.70
+openai>=2.0
+psycopg[binary]>=3.2
+pgvector>=0.4
+langfuse>=3.0
