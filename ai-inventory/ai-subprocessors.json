@@ -1,0 +1,505 @@
+{
+  "schema": "diasso.ai-inventory/v1",
+  "repo": "github.com/diasso-dev/notes-ai-demo",
+  "commit": "ad7edaa6a43298f1f945213b5ecabd5be9274457",
+  "disclaimer": "The client confirms the final subprocessor list; this report points to evidence. Generated from source code. Code shows what the application requests from each vendor (endpoints, models, flags); it cannot show what the vendor does with the data, contract terms (DPA, zero-data-retention agreements) or account-level settings. Treat every answer as a draft.",
+  "files_scanned": 19,
+  "code_files_analysed": 15,
+  "files_skipped_by_type": 6,
+  "providers": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "kind": "llm",
+      "subprocessor": true,
+      "tier": "called-in-code",
+      "purposes": [
+        "chat / text generation"
+      ],
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "regions": [],
+      "endpoints": [],
+      "data_categories": [
+        "user prompts / messages"
+      ],
+      "flags": [],
+      "files": [
+        ".env.example",
+        "worker/config.py",
+        "worker/requirements.txt",
+        "worker/summarize.py"
+      ],
+      "evidence_count": 8
+    },
+    {
+      "id": "langfuse",
+      "name": "Langfuse",
+      "kind": "observability",
+      "subprocessor": true,
+      "tier": "called-in-code",
+      "note": "Tracing: receives prompts and outputs. Can be self-hosted: a subprocessor only on Langfuse Cloud.",
+      "purposes": [
+        "feedback"
+      ],
+      "models": [],
+      "regions": [],
+      "endpoints": [
+        "cloud.langfuse.com"
+      ],
+      "data_categories": [],
+      "flags": [
+        "feedback-to-vendor"
+      ],
+      "files": [
+        ".env.example",
+        "app/api/feedback/route.ts",
+        "lib/tracing.ts",
+        "package.json",
+        "worker/requirements.txt",
+        "worker/tracing.py"
+      ],
+      "evidence_count": 12
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "kind": "llm",
+      "subprocessor": true,
+      "tier": "called-in-code",
+      "purposes": [
+        "embeddings"
+      ],
+      "models": [
+        "text-embedding-3-small"
+      ],
+      "regions": [],
+      "endpoints": [],
+      "data_categories": [],
+      "flags": [],
+      "files": [
+        ".env.example",
+        "lib/ai/openai.ts",
+        "package.json",
+        "worker/config.py",
+        "worker/embed.py",
+        "worker/requirements.txt"
+      ],
+      "evidence_count": 11
+    },
+    {
+      "id": "pgvector",
+      "name": "pgvector (Postgres extension)",
+      "kind": "vector-db",
+      "subprocessor": false,
+      "tier": "called-in-code",
+      "note": "Runs inside your own Postgres: a subprocessor only through whoever hosts that database.",
+      "purposes": [
+        "vector storage of embeddings"
+      ],
+      "models": [],
+      "regions": [],
+      "endpoints": [],
+      "data_categories": [],
+      "flags": [],
+      "files": [
+        "worker/embed.py",
+        "worker/main.py",
+        "worker/requirements.txt"
+      ],
+      "evidence_count": 4
+    }
+  ],
+  "findings": [
+    {
+      "file": ".env.example",
+      "line": 4,
+      "provider": "openai",
+      "kind": "env",
+      "match": "OPENAI_API_KEY"
+    },
+    {
+      "file": ".env.example",
+      "line": 6,
+      "provider": "anthropic",
+      "kind": "env",
+      "match": "ANTHROPIC_API_KEY"
+    },
+    {
+      "file": ".env.example",
+      "line": 13,
+      "kind": "kill-switch",
+      "match": "AI_FEATURES_ENABLED"
+    },
+    {
+      "file": ".env.example",
+      "line": 18,
+      "provider": "langfuse",
+      "kind": "env",
+      "match": "LANGFUSE_PUBLIC_KEY"
+    },
+    {
+      "file": ".env.example",
+      "line": 19,
+      "provider": "langfuse",
+      "kind": "env",
+      "match": "LANGFUSE_SECRET_KEY"
+    },
+    {
+      "file": "app/api/ask/route.ts",
+      "line": 2,
+      "kind": "kill-switch",
+      "match": "AI_FEATURES_ENABLED"
+    },
+    {
+      "file": "app/api/ask/route.ts",
+      "line": 15,
+      "kind": "kill-switch",
+      "match": "AI_FEATURES_ENABLED"
+    },
+    {
+      "file": "app/api/ask/route.ts",
+      "line": 20,
+      "kind": "redaction",
+      "match": "redact("
+    },
+    {
+      "file": "app/api/ask/route.ts",
+      "line": 21,
+      "kind": "redaction",
+      "match": "redact("
+    },
+    {
+      "file": "app/api/feedback/route.ts",
+      "line": 22,
+      "provider": "langfuse",
+      "kind": "call",
+      "match": "langfuse.score",
+      "purpose": "feedback",
+      "flags": [
+        "feedback-to-vendor"
+      ]
+    },
+    {
+      "file": "app/api/notes/[id]/summary/route.ts",
+      "line": 2,
+      "kind": "kill-switch",
+      "match": "AI_FEATURES_ENABLED"
+    },
+    {
+      "file": "app/api/notes/[id]/summary/route.ts",
+      "line": 9,
+      "kind": "kill-switch",
+      "match": "AI_FEATURES_ENABLED"
+    },
+    {
+      "file": "lib/ai/openai.ts",
+      "line": 1,
+      "provider": "openai",
+      "kind": "import",
+      "match": "openai"
+    },
+    {
+      "file": "lib/ai/openai.ts",
+      "line": 2,
+      "kind": "llm-key-store",
+      "match": "workspaceOpenAIKey"
+    },
+    {
+      "file": "lib/ai/openai.ts",
+      "line": 5,
+      "provider": "openai",
+      "kind": "model",
+      "match": "text-embedding-3-small",
+      "model": "text-embedding-3-small"
+    },
+    {
+      "file": "lib/ai/openai.ts",
+      "line": 12,
+      "kind": "llm-key-store",
+      "match": "workspaceOpenAIKey"
+    },
+    {
+      "file": "lib/ai/openai.ts",
+      "line": 13,
+      "provider": "openai",
+      "kind": "vendor-call",
+      "match": "OpenAI()"
+    },
+    {
+      "file": "lib/ai/openai.ts",
+      "line": 14,
+      "provider": "openai",
+      "kind": "env",
+      "match": "OPENAI_API_KEY"
+    },
+    {
+      "file": "lib/db.ts",
+      "line": 7,
+      "kind": "kill-switch",
+      "match": "ai_enabled"
+    },
+    {
+      "file": "lib/db.ts",
+      "line": 8,
+      "kind": "kill-switch",
+      "match": "ai_enabled"
+    },
+    {
+      "file": "lib/db.ts",
+      "line": 13,
+      "kind": "llm-key-store",
+      "match": "workspaceOpenAIKey"
+    },
+    {
+      "file": "lib/flags.ts",
+      "line": 3,
+      "kind": "kill-switch",
+      "match": "AI_FEATURES_ENABLED"
+    },
+    {
+      "file": "lib/search.ts",
+      "line": 10,
+      "kind": "redaction",
+      "match": "redact("
+    },
+    {
+      "file": "lib/tracing.ts",
+      "line": 1,
+      "provider": "langfuse",
+      "kind": "import",
+      "match": "langfuse"
+    },
+    {
+      "file": "lib/tracing.ts",
+      "line": 7,
+      "provider": "langfuse",
+      "kind": "vendor-call",
+      "match": "Langfuse()"
+    },
+    {
+      "file": "lib/tracing.ts",
+      "line": 8,
+      "provider": "langfuse",
+      "kind": "env",
+      "match": "LANGFUSE_PUBLIC_KEY"
+    },
+    {
+      "file": "lib/tracing.ts",
+      "line": 9,
+      "provider": "langfuse",
+      "kind": "env",
+      "match": "LANGFUSE_SECRET_KEY"
+    },
+    {
+      "file": "lib/tracing.ts",
+      "line": 10,
+      "provider": "langfuse",
+      "kind": "endpoint",
+      "match": "cloud.langfuse.com"
+    },
+    {
+      "file": "package-lock.json",
+      "line": 0,
+      "kind": "lockfile",
+      "match": "package-lock.json"
+    },
+    {
+      "file": "package.json",
+      "line": 14,
+      "provider": "langfuse",
+      "kind": "dependency",
+      "match": "langfuse"
+    },
+    {
+      "file": "package.json",
+      "line": 16,
+      "provider": "openai",
+      "kind": "dependency",
+      "match": "openai"
+    },
+    {
+      "file": "worker/config.py",
+      "line": 4,
+      "kind": "kill-switch",
+      "match": "AI_FEATURES_ENABLED"
+    },
+    {
+      "file": "worker/config.py",
+      "line": 7,
+      "provider": "anthropic",
+      "kind": "model",
+      "match": "claude-haiku-5-5",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "file": "worker/config.py",
+      "line": 8,
+      "provider": "openai",
+      "kind": "model",
+      "match": "text-embedding-3-small",
+      "model": "text-embedding-3-small"
+    },
+    {
+      "file": "worker/embed.py",
+      "line": 2,
+      "provider": "openai",
+      "kind": "import",
+      "match": "openai"
+    },
+    {
+      "file": "worker/embed.py",
+      "line": 3,
+      "provider": "pgvector",
+      "kind": "import",
+      "match": "pgvector"
+    },
+    {
+      "file": "worker/embed.py",
+      "line": 8,
+      "provider": "openai",
+      "kind": "vendor-call",
+      "match": "OpenAI()"
+    },
+    {
+      "file": "worker/embed.py",
+      "line": 16,
+      "kind": "redaction",
+      "match": "redact_pii("
+    },
+    {
+      "file": "worker/embed.py",
+      "line": 17,
+      "provider": "openai",
+      "kind": "call",
+      "match": "embeddings.create",
+      "purpose": "embeddings"
+    },
+    {
+      "file": "worker/embed.py",
+      "line": 23,
+      "provider": "pgvector",
+      "kind": "vendor-call",
+      "match": "Vector()"
+    },
+    {
+      "file": "worker/main.py",
+      "line": 5,
+      "provider": "pgvector",
+      "kind": "import",
+      "match": "pgvector.psycopg"
+    },
+    {
+      "file": "worker/main.py",
+      "line": 7,
+      "kind": "kill-switch",
+      "match": "AI_FEATURES_ENABLED"
+    },
+    {
+      "file": "worker/main.py",
+      "line": 16,
+      "kind": "kill-switch",
+      "match": "ai_enabled"
+    },
+    {
+      "file": "worker/requirements.txt",
+      "line": 1,
+      "provider": "anthropic",
+      "kind": "dependency",
+      "match": "anthropic"
+    },
+    {
+      "file": "worker/requirements.txt",
+      "line": 2,
+      "provider": "openai",
+      "kind": "dependency",
+      "match": "openai"
+    },
+    {
+      "file": "worker/requirements.txt",
+      "line": 4,
+      "provider": "pgvector",
+      "kind": "dependency",
+      "match": "pgvector"
+    },
+    {
+      "file": "worker/requirements.txt",
+      "line": 5,
+      "provider": "langfuse",
+      "kind": "dependency",
+      "match": "langfuse"
+    },
+    {
+      "file": "worker/summarize.py",
+      "line": 2,
+      "provider": "anthropic",
+      "kind": "import",
+      "match": "anthropic"
+    },
+    {
+      "file": "worker/summarize.py",
+      "line": 8,
+      "provider": "anthropic",
+      "kind": "vendor-call",
+      "match": "Anthropic()"
+    },
+    {
+      "file": "worker/summarize.py",
+      "line": 10,
+      "kind": "system-prompt",
+      "match": "SYSTEM = \""
+    },
+    {
+      "file": "worker/summarize.py",
+      "line": 15,
+      "provider": "anthropic",
+      "kind": "call",
+      "match": "messages.create",
+      "purpose": "chat / text generation",
+      "data_categories": [
+        "user prompts / messages"
+      ]
+    },
+    {
+      "file": "worker/summarize.py",
+      "line": 18,
+      "kind": "system-prompt",
+      "match": "system=S"
+    },
+    {
+      "file": "worker/summarize.py",
+      "line": 19,
+      "kind": "redaction",
+      "match": "redact_pii("
+    },
+    {
+      "file": "worker/summarize.py",
+      "line": 19,
+      "provider": "anthropic",
+      "kind": "prompt-field",
+      "match": "redact_pii"
+    },
+    {
+      "file": "worker/summarize.py",
+      "line": 19,
+      "provider": "anthropic",
+      "kind": "prompt-field",
+      "match": "title"
+    },
+    {
+      "file": "worker/tracing.py",
+      "line": 5,
+      "provider": "langfuse",
+      "kind": "import",
+      "match": "langfuse"
+    },
+    {
+      "file": "worker/tracing.py",
+      "line": 7,
+      "provider": "langfuse",
+      "kind": "vendor-call",
+      "match": "observe()"
+    }
+  ]
+}
