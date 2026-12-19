@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security report
+    url: https://github.com/diasso-dev/notes-ai-demo/security/advisories/new
+    about: Report a vulnerability or a leaked secret privately (see SECURITY.md).
+  - name: Scanner bug or missed vendor
+    url: https://github.com/diasso-dev/ai-inventory/issues/new/choose
+    about: Problems with the ai-inventory report belong in the scanner repo.

@@ -1,0 +1,18 @@
+name: Sample answer is wrong
+description: An answer on diasso.dev/sample.html does not match this repo's code.
+labels: [sample-answer]
+body:
+  - type: input
+    id: question
+    attributes:
+      label: Question ID or text
+      placeholder: "e.g. DSP-05.1"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What the answer says, and what the code shows
+      description: Link the line (a permalink at the commit the answer cites).
+    validations:
+      required: true

@@ -1,0 +1,27 @@
+[
+  {
+    "note": "Call Dana at +1 (415) 555-0100 about the Q3 renewal",
+    "worker": "Call Dana at [phone] about the Q3 renewal",
+    "log": "Call Dana at [phone] about the Q3 renewal"
+  },
+  {
+    "note": "Send the deck to dana@example.com before Friday",
+    "worker": "Send the deck to [email] before Friday",
+    "log": "Send the deck to [email] before Friday"
+  },
+  {
+    "note": "Ping ops@acme.example or 415.555.0199 if the import stalls",
+    "worker": "Ping [email] or [phone] if the import stalls",
+    "log": "Ping [email] or [phone] if the import stalls"
+  },
+  {
+    "note": "Rotated the staging key sk-proj-FAKE0123456789abcdef",
+    "worker": "Rotated the staging key sk-proj-FAKE0123456789abcdef",
+    "log": "Rotated the staging key [key]"
+  },
+  {
+    "note": "Ship on 2026-12-19, ticket 4821",
+    "worker": "Ship on 2026-12-19, ticket 4821",
+    "log": "Ship on 2026-12-19, ticket 4821"
+  }
+]
