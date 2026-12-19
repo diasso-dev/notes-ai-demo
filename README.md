@@ -30,7 +30,8 @@ cp .env.example .env        # placeholders only; add your own keys
 psql "$DATABASE_URL" -f db/schema.sql
 npm install && npm run dev
 pip install -r worker/requirements.txt && python3 worker/main.py
-python3 worker/test_redact.py python3 worker/test_redact.pypython3 worker/test_redact.py node --test test/*.test.mjs   # tests, on the samples in test/samples
+python3 worker/test_redact.py
+node --test test/*.test.mjs  # Node 23.6+; both tests use test/samples/notes.json
 ```
 
 No real secrets are in this repo. Every key in `.env.example` is a placeholder such as `sk-proj-FAKE-replace-me`.
