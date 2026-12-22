@@ -3,3 +3,4 @@ openai>=2.0
 psycopg[binary]>=3.2
 pgvector>=0.4
 langfuse>=3.0
+cohere==5.15.0
