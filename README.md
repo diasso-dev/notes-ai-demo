@@ -2,7 +2,7 @@
 
 A small notes app with AI features: note summaries, semantic search and "Ask your notes".
 
-**This is a demo app.** It is maintained by [Diasso](https://diasso.dev) to show how [ai-inventory](https://github.com/diasso-dev/ai-inventory) and a human review answer an AI security questionnaire. It has no users and no production deployment. The answered questionnaire for this repo, with a link from every code answer to the exact line, is at **https://diasso.dev/sample.html**.
+We wrote this demo app as a test target for [Diasso Scan](https://github.com/diasso-dev/diasso-scan). It has zero users. The answered AI security questionnaire for this repo is at https://diasso.dev/sample.html, and each code answer links to its line.
 
 ## What it does with AI
 
@@ -38,10 +38,16 @@ No real secrets are in this repo. Every key in `.env.example` is a placeholder s
 
 ## Scan it yourself
 
+```console
+$ go install github.com/diasso-dev/diasso-scan@latest
+$ diasso-scan .
+Anthropic                           8 refs  claude-haiku-5-5
+Langfuse                           12 refs  -
+OpenAI                             14 refs  gpt-6-luna, text-embedding-3-small
+3 AI subprocessors, 0 more to confirm, 0 customer-key providers (see AI-SUBPROCESSORS.md), 25 files scanned (14 skipped by type) -> diasso-scan
 ```
-go install github.com/diasso-dev/ai-inventory@latest
-ai-inventory . --out ai-inventory
-```
+
+The reports land in `./diasso-scan/`. CI runs the same scan on every pull request ([workflow](.github/workflows/ai-inventory.yml)). A PR that adds an AI vendor fails, so you can see the check work.
 
 ## License
 
