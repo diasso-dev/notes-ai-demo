@@ -1,0 +1,21 @@
+name: ai-models
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # every Monday
+  workflow_dispatch:
+  push:
+    branches: [old-models]   # a copy of this app that still asks for gpt-4o
+permissions: {}
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: diasso-dev/diasso-scan@ba1039a75e65ef702e4ae447467c08915e70528c # v0.5.44
+        with:
+          watch: "true"
