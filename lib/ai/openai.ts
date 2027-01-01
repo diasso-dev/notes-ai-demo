@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { workspaceOpenAIKey } from "../db";
 
-export const CHAT_MODEL = process.env.OPENAI_CHAT_MODEL ?? "gpt-6-luna";
+export const CHAT_MODEL = process.env.OPENAI_CHAT_MODEL ?? "gpt-4o";
 export const EMBEDDING_MODEL = "text-embedding-3-small";
 
 // Ask OpenAI not to retain request data.
