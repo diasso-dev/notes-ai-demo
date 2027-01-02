@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: diasso-dev/diasso-scan@478b06c4025ee9610d128f0768e1ccd60161767f # v0.5.45
+      - uses: diasso-dev/diasso-scan@1fc37a375b2a678c681a9701177e870f93212d93 # v0.5.46
         id: scan
         with:
           watch: "true"
