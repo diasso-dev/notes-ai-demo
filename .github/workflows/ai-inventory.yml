@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       # Fails a PR that adds an AI vendor missing from the committed baseline.
       # The baseline is read from the base branch, so the PR can't edit it away.
-      - uses: diasso-dev/diasso-scan@c9d41caeba5fd43b1eed83783740a589c8e205f8 # v0.5.48
+      - uses: diasso-dev/diasso-scan@f7a43c3f8d5333167cb154e5b45116ca45e0f6bb # v0.5.49
         with:
           previous: .github/ai-subprocessors.json
           fail-on-added: "true"
