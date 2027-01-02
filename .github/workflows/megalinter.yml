@@ -13,4 +13,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: oxsecurity/megalinter/flavors/ci_light@f2fe8c1cba37091848df3e524066c8c23ef353ed # v10.2.0
+      - uses: oxsecurity/megalinter/flavors/ci_light@29171d71cad95984f05ed4df771ede29b6649c4d # v11.0.0
